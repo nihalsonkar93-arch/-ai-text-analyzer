@@ -76,7 +76,7 @@ def analyze_sentiment(text):
                 "content": (
                     "Analyze the sentiment of the given text. "
                     "Return valid JSON with three fields: "
-                    "sentiment (POSITIVE or NEGATIVE), "
+                    "sentiment (POSITIVE,NEGATIVE or NEUTRAL), "
                     "confidence (a number between 0 and 1), "
                     "explanation (a short reason). "
                     "Confidence is an estimate, not a calibrated probability."
@@ -97,7 +97,7 @@ def analyze_sentiment(text):
         sentiment = data["sentiment"].upper()
         confidence = float(data["confidence"])
 
-        if sentiment not in ["POSITIVE", "NEGATIVE"]:
+        if sentiment not in ["POSITIVE", "NEGATIVE", "NEUTRAL"]:
             raise ValueError("Invalid sentiment label.")
 
         if not 0 <= confidence <= 1:
