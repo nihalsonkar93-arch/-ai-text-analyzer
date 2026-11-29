@@ -1,4 +1,7 @@
+import logging
 
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 import os
 import json
@@ -58,12 +61,13 @@ def ask_groq(messages, max_tokens=200, json_mode=False):
             raise ValueError("Empty response from Groq.")
 
         return result
-
-    except Exception:
-        raise HTTPException(
-            status_code=502,
-            detail="Groq API request failed."
-        )
+except Exception:
+    logger.exception("Groq API request failed")
+    raise HTTPException(
+        status_code=502,
+        detail="Groq API request failed."
+    )
+    
 
 
 # Sentiment analysis
