@@ -60,12 +60,12 @@ def ask_groq(messages, max_tokens=200, json_mode=False):
         if not result:
             raise ValueError("Empty response from Groq.")
 
-        return result
-except Exception:
-    logger.exception("Groq API request failed")
-    raise HTTPException(
-        status_code=502,
-        detail="Groq API request failed."
+        return result    
+       except Exception:
+               logger.exception("Groq API request failed")
+               raise HTTPException(      
+                   status_code=502,
+                   detail="Groq API request failed."
     )
     
 
