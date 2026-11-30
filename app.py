@@ -42,7 +42,7 @@ def ask_groq(messages, max_tokens=200, json_mode=False):
             detail="GROQ_API_KEY is not configured."
         )
 
-  try:
+   try:
         options = {}
 
         if json_mode:
